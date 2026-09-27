@@ -82,18 +82,62 @@ function buildTwitchApiClient({
 
     async function getStream(userId) {
         // FIXME
-        const result = await request(`/stream?user_id=${userId}`);
+        const result = await request(`/streams?user_id=${userId}`);
 
         console.log("getStream:" , result);
 
-        return result.data[0] ?? null;
+        return result?.data[0] ?? null;
     }
 
     async function getChannelInformation(userId) {
-        const result = await request(`/channels?broadcaster_id=${userId}`);
+        // const result = await request(`/channels?broadcaster_id=${userId}`);
 
-        console.log("Channel Info:" , result);
-        return result.data[0] ?? null;
+        // console.log("Channel Info:" , result);
+        // return result.data[0] ?? null;
+    }
+
+    async function getFollowers(broadcasterId, cursor=null) {
+        let endpoint = `/channels/followers?broadcaster_id=${broadcasterId}`;
+
+        if (cursor) {
+            endpoint += `&after=${cursor}`;
+        }
+
+        return await request(endpoint);
+    }
+
+    async function getSubscribers(broadcasterId, cursor=null) {
+        let endpoint = `/subscriptions?broadcaster_id=${broadcasterId}`;
+
+        if (cursor) {
+            endpoint += `&after=${cursor}`;
+        }
+
+        return await request(endpoint);
+    }
+
+    async function getBadges(broadcasterId) {
+        const global = await request(
+            "/chat/badges/global"
+        );
+
+        const channel = await request(
+                `/chat/badges?broadcaster_id=${broadcasterId}`
+            );
+
+        return [...global.data, ...channel.data];
+    }
+
+    async function getEmotes(broadcasterId) {
+        const global = await request(
+            "/chat/emotes/global"
+        );
+
+        const channel = await request(
+            `/chat/emotes?broadcaster_id=${broadcasterId}`
+        )
+
+        return [...global.data, ...channel.data];
     }
 
     return {
@@ -102,6 +146,10 @@ function buildTwitchApiClient({
         getEventSubSubscriptions,
         getStream,
         getChannelInformation,
+        getFollowers,
+        getSubscribers,
+        getBadges,
+        getEmotes,
     }
 }
 

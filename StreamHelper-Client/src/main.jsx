@@ -12,7 +12,11 @@ import { WebSocketProvider } from './contexts/WebSocketContext.jsx'
 import { Settings } from './pages/Settings.jsx'
 import Layout from './pages/Layout.jsx'
 import Draw from './pages/Draw.jsx'
-import { Vote } from './components/Vote.jsx'
+import { Vote } from './overlays/Vote.jsx'
+import AlertContainer from './overlays/alerts/AlertContainer.jsx'
+import { AlertProvider } from './contexts/AlertContext.jsx'
+import { BasicAlert } from './overlays/alerts/BasicAlert.jsx'
+import Chat from './overlays/Chat.jsx'
 
 const router = createHashRouter([
     {path: "/", element: <Layout/>, children: [
@@ -30,6 +34,7 @@ const router = createHashRouter([
         {path: "chat", element: <Chat/>},
         {path: "house", element: <StyleHouse/>},
     ]} 
+
     // {path: "scripture", element: <Scripture/>, children: [
     //     {path: "crud", element: <ScriptureCrud/>},
     //     {path: "view", element: <ScriptureView/>}

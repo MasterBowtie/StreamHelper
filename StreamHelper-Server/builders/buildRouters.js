@@ -6,8 +6,7 @@ import { buildEventSubRouter } from "../routers/twitch/eventSubRouter.js";
 import { buildHouseRouter } from "../routers/houseRouter.js";
 
 export function buildRouters(components) {
-    const authRouter = buildAuthRouter(components)
-
+    const authRouter = buildAuthRouter(components);
     const eventSubRouter = buildEventSubRouter(components);
 
     const twitchRouter = buildTwitchRouter(components, authRouter, eventSubRouter);
