@@ -24,14 +24,17 @@ const router = createHashRouter([
         ]}
     ]},
     {path: "/stream", children: [
-        {path: "vote", element: <Vote/>}
+        {path: "vote", element: <Vote/>},
+        {path: "alert", element: <AlertProvider><AlertContainer/></AlertProvider>},
+        {path: "follow", element: <BasicAlert/>},
+        {path: "chat", element: <Chat/>},
+        {path: "house", element: <StyleHouse/>},
     ]} 
     // {path: "scripture", element: <Scripture/>, children: [
     //     {path: "crud", element: <ScriptureCrud/>},
     //     {path: "view", element: <ScriptureView/>}
     // ]},
     // {path: "start", element: <Start/>},
-    // {path: "house", element: <StyleHouse/>},
     // {path: "intermission", element: <Intermission/>},
 ]);
 

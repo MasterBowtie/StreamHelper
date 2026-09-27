@@ -15,7 +15,7 @@ export function StyleHouse() {
 
 
     useEffect(()=> {
-        api.get('/house/styles').then(res => {
+        api.get('api/house/styles').then(res => {
             setWoods(res.woods);
             setStyles(res.styles);
         })
@@ -51,7 +51,7 @@ export function StyleHouse() {
         })
         if (formData.get("random")) {
             let btn = document.getElementById("random_btn");
-            api.post("/house/random", data).then(res => {
+            api.post("api/house/random", data).then(res => {
                 setWall(res.wall? res.wall: "")
                 setRoof(res.roof? res.roof: "")
                 setStyle(res.style? res.style: "")
@@ -60,7 +60,7 @@ export function StyleHouse() {
 
         } else if (formData.get("submit")) {
             let btn = document.getElementById("submit_btn");
-            api.post("/house/set", data).then(res => {
+            api.post("api/house/set", data).then(res => {
                 if (res.status === "ok") {
                     btn.style.backgroundColor = "green";
                     btn.style.color = "white";

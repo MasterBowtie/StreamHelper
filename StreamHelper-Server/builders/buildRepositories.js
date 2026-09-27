@@ -6,6 +6,7 @@ import { FollowerRepository} from "../database/followerRepository.js"
 import { SubscriptionRepository } from "../database/subscriptionRepository.js"
 import { RaidRepository } from "../database/raidRepository.js"
 import { SettingRepository } from "../database/settingRepository.js";
+import { HouseRepository } from "../database/houseRepository.js";
 
 export async function buildRepositories() {
     const db = buildDatabase();
@@ -17,12 +18,12 @@ export async function buildRepositories() {
     const followerRepository = new FollowerRepository(db.pool);
     const subscriptionRepository = new SubscriptionRepository(db.pool);
     const raidRepository = new RaidRepository(db.pool);
+    const houseRepository = new HouseRepository(db.pool);
 
     async function initialize() {
         await db.initialize();
         console.log("Database Initialized...");
     }
-
 
     return {
         initialize,
@@ -32,7 +33,8 @@ export async function buildRepositories() {
         eventRepository,
         followerRepository,
         subscriptionRepository,
-        raidRepository
+        raidRepository,
+        houseRepository,
     }
 }
 
