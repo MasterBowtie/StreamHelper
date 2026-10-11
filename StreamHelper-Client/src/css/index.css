@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-@theme stream {
-
-}
-
 :root {
   --page-padding: clamp(1em,3vw,2em);
 }
@@ -11,17 +7,19 @@
 html,
 body,
 #root {
-  /* @apply dark:bg-[#212121] dark:text-white; */
   width: 100%;
   height: 100%;
   margin: 0;
 }
 
 main {
+  @apply dark:bg-[#212121] dark:text-white;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   padding-inline: var(--page-padding);
+
+
 }
 
 body {
@@ -35,6 +33,13 @@ body {
 
 .page {
   padding-inline: .75em;
+}
+
+select {
+  background-color: white;
+  padding: .3em;
+  border-radius: 3px;
+  margin-block: .3em;
 }
 
 button {
@@ -100,90 +105,3 @@ input:not([type=radio]):not([type=checkbox]) {
   @apply rounded-xl p-3 shadow-xl;
   background-color: white;
 }
-
-
-
-/* .flex-container {
-  height: 100%;
-  display: flex;
-  margin: 2px;
-  }
-  
-
-.border {
-  border: 4px solid #000000;
-  border-radius: 1em;
-}
-
-.title {
-  width: 100%;
-  text-align: center;
-}
-
-p {
-  margin: 0;
-}
-
-button {
-  border-radius: 10px;
-  border-width: 0;
-  padding-inline: 10px;
-}
-
-button:disabled {
-  color:rgba(0,0,0,1)
-}
-
-button:hover:not(:disabled) {
-  background-color: rgb(204, 255, 203);
-  color: black;
-}
-
-select {
-  border-radius: 10px;
-  border-width: 0;
-  padding-inline: 10px;
-}
-
-label {
-  font-size: 24px;
-  font-weight: bold;
-}
-
-
-
-#add_div {
-  overflow-y: hidden;
-}
-
-.del_button {
-  overflow: hidden;
-}
-
-.percent_bar {
-  border-radius: 10px;
-  position:absolute;
-  height: 100%;
-  top: 0px;
-  left: 0px;
-  z-index: 1;
-
-  
-.activation-code {
-    margin: 24px 0;
-
-    padding: 16px;
-
-    text-align: center;
-
-    font-size: 2rem;
-    font-weight: bold;
-    letter-spacing: .2rem;
-
-    background: #111;
-
-    border: 2px solid #9147ff;
-
-    border-radius: 8px;
-}
-} */
