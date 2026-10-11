@@ -11,7 +11,7 @@ export function BasicAlert({alert, type}) {
     return (
         <div className="alert">
             <div className="image-container">
-                <img src="bowtie.png" className="bounce"/>
+                <img src="personal/bowtie.png" className="bounce"/>
             </div>
             <span className="title">
                 {alert?.data?.payload?.user_name} {type}

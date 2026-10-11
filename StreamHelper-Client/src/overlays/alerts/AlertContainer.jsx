@@ -18,22 +18,22 @@ export default function AlertContainer() {
 
             switch (data.type) {
                 case "twitch.follow":
-                    sound = new Audio("I Like Your Style.mp3");
+                    sound = new Audio("personal/I Like Your Style.mp3");
                     duration = 5000;
                     break;
                 case "twitch.subscribe":
-                    sound = new Audio("Thank You For Your Participation.mp3");
+                    sound = new Audio("personal/Thank You For Your Participation.mp3");
                     duration = 7000;
                     break;
                 case "twitch.raid":
-                    sound = new Audio("I Like Your Style.mp3");
+                    sound = new Audio("personal/I Like Your Style.mp3");
                     duration = 5000;
                     break;
                 case "twitch.point.redeem":
                     console.log("POINT REDEEM!", data);
                     switch (data.payload) {
                         case "Unmute!":
-                            sound = new Audio("WakeUp.mp3");
+                            sound = new Audio("personal/WakeUp.mp3");
                             break;
                         case "Hydrate!":
                             console.log("HYDRATE REDEEM!")
@@ -58,7 +58,7 @@ export default function AlertContainer() {
 
 
             if (fragments[0]?.text === "!alert") {
-                const audio = new Audio("You're Doing Fine.mp3")
+                const audio = new Audio("personal/You're Doing Fine.mp3")
                 audio.preload = "auto";
                 addAlert({type: "twitch.chat.message", duration: 3000, sound: audio});
             };
@@ -88,7 +88,7 @@ export default function AlertContainer() {
         case "twitch.raid":
             return <BasicAlert alert={currentAlert} type={"raided"}/>
         case "twitch.chat.message":
-            return <SoundAlert alert={currentAlert}/>
+            return <BasicAlert alert={currentAlert}/>
         case "twitch.point.redeem":
             return <SoundAlert alert={currentAlert}/>
 
