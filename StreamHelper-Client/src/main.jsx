@@ -17,6 +17,7 @@ import AlertContainer from './overlays/alerts/AlertContainer.jsx'
 import { AlertProvider } from './contexts/AlertContext.jsx'
 import { BasicAlert } from './overlays/alerts/BasicAlert.jsx'
 import Chat from './overlays/Chat.jsx'
+import AdBreak from './overlays/AdBreak.jsx'
 
 const router = createHashRouter([
     {path: "/", element: <Layout/>, children: [
@@ -33,6 +34,7 @@ const router = createHashRouter([
         {path: "follow", element: <BasicAlert/>},
         {path: "chat", element: <Chat/>},
         {path: "house", element: <StyleHouse/>},
+        {path: "ad", element: <AdBreak/>},
     ]} 
 
     // {path: "scripture", element: <Scripture/>, children: [
