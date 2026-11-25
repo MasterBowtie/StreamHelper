@@ -76,4 +76,13 @@ export class HouseRepository {
     async getAll() {
         return await this.pool.execute(`SELECT * FROM house`);
     }
+
+    async getUsed() {
+        const [rows] = await this.pool.execute(
+            `SELECT SUM(used = 1) as done, COUNT(id) as total
+            FROM house`
+        )
+
+        return rows[0];
+    }
 }

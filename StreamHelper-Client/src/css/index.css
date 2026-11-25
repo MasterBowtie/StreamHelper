@@ -44,10 +44,12 @@ select {
 
 button {
   @apply m-1 p-2 rounded-lg font-bold text-center;
+  background-color: #ffffff44;
 }
 
 button:hover {
   @apply cursor-pointer;
+  background-color: #ffffff88;
 }
 
 button:disabled {
@@ -139,4 +141,22 @@ input:not([type=radio]):not([type=checkbox]) {
   to {
     background-position: 200% center;
   }
+}
+
+.house-stats {
+  /* color: white; */
+  font-weight: 600;
+  font-size: large;
+
+}
+
+button.success {
+  background-color: green;
+  color: white;
+
+}
+
+button.error {
+  background-color: red;
+  color: white;
 }

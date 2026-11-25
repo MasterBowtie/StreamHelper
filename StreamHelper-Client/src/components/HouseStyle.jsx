@@ -1,16 +1,17 @@
 import { useState, useEffect } from "react"
 import { useApi } from "../utils/api.js";
 
-
-// FIXME
 export function StyleHouse() {
     const [wall, setWall] = useState("");
     const [roof, setRoof] = useState("");
     const [style, setStyle] = useState("");
-    const [random, setRandom] = useState(false);
+    const [random, setRandom] = useState("");
+    const [successStatus, setSuccess] = useState("");
     
     const [woods, setWoods] = useState([]);
     const [styles, setStyles] = useState([]);
+    const [done, setDone] = useState(0);
+    const [total, setTotal] = useState(0);
     const api = useApi();
 
 
@@ -19,22 +20,20 @@ export function StyleHouse() {
             setWoods(res.woods);
             setStyles(res.styles);
         })
+        api.get('/api/house/stats').then(res => {
+            console.log("STATS:", res)
+            setDone(res.done);
+            setTotal(res.total);
+        })
     }, [])
 
     useEffect(()=> {
-        let btn = document.getElementById("submit_btn");
-        btn.style.backgroundColor = "";
-        btn.style.color = "";
-        btn.innerText = "Submit";
-
-        btn = document.getElementById("random_btn");
-        btn.style.backgroundColor = "";
-        btn.style.color = "";
-        if (random) {
-            btn.style.backgroundColor = "green";
-            btn.style.color = "white";
+        setSuccess("")
+        if (random === "success") {
+            setRandom("idle")
+        } else if (random === "idle") {
+            setRandom("");
         }
-        setRandom(false);
     }, [wall, roof, style])
 
     function submitRequest(event) {
@@ -50,27 +49,23 @@ export function StyleHouse() {
             }
         })
         if (formData.get("random")) {
-            let btn = document.getElementById("random_btn");
             api.post("/api/house/random", data).then(res => {
                 setWall(res.wall? res.wall: "")
                 setRoof(res.roof? res.roof: "")
                 setStyle(res.style? res.style: "")
-                setRandom(true)
+                setRandom("success")
             })
 
         } else if (formData.get("submit")) {
             let btn = document.getElementById("submit_btn");
             api.post("/api/house/set", data).then(res => {
                 console.log(res);
-                if (res.results) {
-                    btn.style.backgroundColor = "green";
-                    btn.style.color = "white";
-                    btn.innerText = "Success!"
+                if (res.done !== undefined && res.total !== undefined) {
+                    setDone(res.done);
+                    setTotal(res.total);
+                    setSuccess("success")
                 } else {
-                    console.log("Error!", res.results)
-                    btn.style.backgroundColor = "red";
-                    btn.style.color = "white";
-                    btn.innerText = "Error!"
+                    setSuccess("error")
                 }
             })
         } else {
@@ -112,8 +107,17 @@ export function StyleHouse() {
                 </select>
             </div>
             <div>
-            <button id="random_btn" name="random" type="submit" value="random">Get Random</button> &nbsp;
-            <button id="submit_btn" name="submit" type="submit" value="submit">Submit</button> &nbsp;
+                <div className="house-stats">
+                    <p>
+                        {done} Done / {total} Total
+                    </p>
+                </div>
+            <button className={`${random === "success" ? "success" : random === "idle" ? "success" : ""}`} name="random" type="submit" value="random">
+                {random === "success" ? "Random" : random === "idle" ? "Random" : "Get Random"}
+            </button> &nbsp;
+            <button className={`${successStatus}`} name="submit" type="submit" value="submit">
+                    {successStatus === "success" ? "Success!" : successStatus === "error" ? "Error" : "Submit" }
+            </button> &nbsp;
             <button onClick={(event) => {
                 event.preventDefault();
                 setRoof("")

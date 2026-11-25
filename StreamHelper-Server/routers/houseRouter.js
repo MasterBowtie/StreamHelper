@@ -22,7 +22,16 @@ function buildHouseRouter(components) {
     router.post('/set', async (req, res) => {
         let results = await components.db.houseRepository.setHouse(req.body);
         
-        res.json({results: results});
+        if (results == true) {
+            results = await components.db.houseRepository.getUsed();
+        }
+        res.json(results);
+    })
+
+    router.get("/stats", async (req, res)=> {
+        let results = await components.db.houseRepository.getUsed();
+
+        res.json(results);
     })
 
     return router;
