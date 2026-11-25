@@ -11,7 +11,7 @@ export default function EventSubStatus({className, style}) {
         getSubs();
         websocket.on("eventsub.connected", ()=>{getSubs()})
         websocket.on("eventsub.stopped", ()=>{setSubs([])})
-    }, []);
+    }, [websocket]);
 
     function getSubs() {
         api.get('/api/twitch/eventSub/status').then(res => {

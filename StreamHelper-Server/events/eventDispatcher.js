@@ -21,5 +21,11 @@ export function buildEventDispatcher({eventLogger}) {
         await event.handler(message.payload.event, eventId);
     }
 
-    return { registerHandler, dispatch }
+    async function clear() {
+        for (const key of Object.keys(handlers)) {
+            delete handlers[key];
+        }
+    }
+
+    return { registerHandler, dispatch, clear }
 }

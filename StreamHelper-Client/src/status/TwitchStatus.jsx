@@ -53,9 +53,19 @@ export default function TwitchStatus() {
         })
     }
 
+    function reset() {
+        setStatus({
+            status: {
+                authenticated: false
+            }
+        })
+        api.post("/api/twitch/reset").then((res) => {
+            updateStatus();
+        })
+    }
+
     function disconnect() {
         api.post("/api/twitch/auth/disconnect").then((res) => {
-
             updateStatus();
         });
     }
@@ -93,6 +103,11 @@ export default function TwitchStatus() {
                     className={status?.authenticated ? "twitch-button disabled" : "twitch-button"}
                     text={status?.authenticated ? "Authenticated" : "Authenticate Twitch"}
                     />
+                <Button
+                    onClick={reset}
+                    className={status?.authenticated ? "twitch-button": "twitch-button disabled"}
+                    text={"Reset Connection"}
+                />
                 <Button
                     disabled={!status?.authenticated}
                     onClick={disconnect}

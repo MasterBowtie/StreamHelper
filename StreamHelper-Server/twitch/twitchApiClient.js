@@ -14,34 +14,45 @@ function buildTwitchApiClient({
             console.error("Error:", token.message);
             return {success: false, message: "No Access Token"};
         }
+        try {
 
-        const response = await fetch(`${twitchConfig.helix.baseUrl}${endpoint}`,
-            {
-                ...options,
-                headers: {
-                    'Authorization': `Bearer ${token.data.accessToken}`,
-                    'Client-Id': clientId.data,
-                    'Content-Type': 'application/json',
-                    ...options.headers
+            const response = await fetch(`${twitchConfig.helix.baseUrl}${endpoint}`,
+                {
+                    ...options,
+                    headers: {
+                        'Authorization': `Bearer ${token.data.accessToken}`,
+                        'Client-Id': clientId.data,
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    }
                 }
+            );
+        
+
+            const data = await response.json();
+            // console.log(data);
+
+            if (!response.ok) {
+                console.error("Twitch API Error:", data)
+                return {
+                    success: false,
+                    ...data,
+                }
+                // throw new Error(`Twitch API Error: ${response.status} ${JSON.stringify(error)}`);
             }
-        );
+            return {
+                success: true,
+                ...data
+            };
+        } catch (error) {
+            console.error("Twitch API Request Failed:", error);
 
-        const data = await response.json();
-        // console.log(data);
-
-        if (!response.ok) {
-            console.error("Twitch API Error:", data)
             return {
                 success: false,
-                ...data,
+                message: error.message,
+                error: error.cause?.code ?? "NETWORK_ERROR"
             }
-            // throw new Error(`Twitch API Error: ${response.status} ${JSON.stringify(error)}`);
         }
-        return {
-            success: true,
-            ...data
-        };
     }
 
     async function getCurrentUser() {
@@ -126,6 +137,11 @@ function buildTwitchApiClient({
                 `/chat/badges?broadcaster_id=${broadcasterId}`
             );
 
+        // console.log("Badges:", channel);
+        if (!channel.success) {
+            return [];
+        }
+
         return [...global.data, ...channel.data];
     }
 
@@ -137,6 +153,11 @@ function buildTwitchApiClient({
         const channel = await request(
             `/chat/emotes?broadcaster_id=${broadcasterId}`
         )
+
+        // console.log("Emotes:", channel);
+        if (!channel.success) {
+            return [];
+        }
 
         return [...global.data, ...channel.data];
     }

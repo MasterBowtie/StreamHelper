@@ -49,6 +49,19 @@ export async function buildTwitch({ db, services, websocket }) {
         return {...state};
     }
 
+    async function reset() {
+        state.authenticated = false;
+        state.initialized = false;
+        
+        state.authentication = {
+            polling: false,
+        }
+
+        websocket.notifier.notify(EVENTS.TWITCH.STATUS.STATUS_CHANGE, getStatus());
+
+        return await initialize();
+    }
+
     async function connect(events) {
         if (state.authenticated && events.getStatus().connected) {
             console.warn("Twitch: Already authenticated");
@@ -126,7 +139,15 @@ export async function buildTwitch({ db, services, websocket }) {
         const broadcaster = await db.twitchUserRepository.getBroadcaster();
 
         if (!broadcaster) {
+            state.broadcaster = null;
+            state.authenticated = false;
+            state.initialized = false;
+
             console.warn("No broadcaster state.");
+            return {
+                success: false,
+                ...state
+            }
         }
 
         state.broadcaster = {
@@ -155,6 +176,7 @@ export async function buildTwitch({ db, services, websocket }) {
         initialize,
         getStatus,
         connect,
+        reset,
         disconnect,
         runPolling,
         publicTwitchAuth,
