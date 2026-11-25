@@ -71,10 +71,14 @@ export function buildEvents({twitch, db, services, websocket}) {
 
     async function disconnect() {
         await eventSubService.stop();
+        eventDispatcher.clear();
+
         status.connected = false;
         status.subscriptions = [];
 
         websocket.notifier.notify(EVENTS.APP.EVENTSUB.STOP, getStatus())
+
+
     }
 
     return {

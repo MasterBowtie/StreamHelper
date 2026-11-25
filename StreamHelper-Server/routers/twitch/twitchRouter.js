@@ -87,6 +87,33 @@ export function buildTwitchRouter(components, authRouter, eventSubRouter) {
             // await websocket.notifier.notify(EVENTS.TWITCH.ALERTS.ONLINE);
         }
     })
+
+    router.post("/reset", async (req, res) => {
+        await components.events.disconnect();
+
+        const twitchResult = await components.twitch.initialize();
+
+        if (!twitchResult.authenticated) {
+            return res.status(400).json({
+                success: false,
+                message: "Unable to restore Twitch authentication"
+            });
+        }
+
+        const eventResult = await components.events.initialize();
+
+        if (!eventResult.success) {
+            return res.status(400).json({
+                success: false,
+                message: "Twitch authenticated, but EventSub failed to reconnect"
+            });
+        }
+
+        return res.json({
+            success: true,
+            message: "Twitch connection reset successfully"
+        })
+    })
     
     return router;
 }
