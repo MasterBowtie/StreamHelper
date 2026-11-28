@@ -54,7 +54,7 @@ app.use("/twitch", components.routers.twitchRouter);
 app.use('/settings', components.routers.settingsRouter);
 // app.use("/house", buildHouseRouter(house_repository));
 
-server.listen(process.env.S_PORT || 3141, () => {
+server.listen(process.env.S_PORT || 3141, '0.0.0.0', () => {
     console.log(`Stream Helper-Server listening on port ${process.env.S_PORT || 3141}...`);
     components.websocket.websocketServer.start(server);
 });

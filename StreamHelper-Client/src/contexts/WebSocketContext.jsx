@@ -19,7 +19,7 @@ export function WebSocketProvider({ children }) {
     const [connected, setConnected] = useState(false);
 
     useEffect(()=> {
-        websocketRef.current = new WebSocketClient("ws://localhost:3141")
+        websocketRef.current = new WebSocketClient(`ws://${window.location.hostname}:3141`)
     
         const callback = (message) => {
             let date = new Date(message.timestamp).toLocaleTimeString();
