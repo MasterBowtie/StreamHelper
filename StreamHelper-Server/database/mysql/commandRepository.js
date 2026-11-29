@@ -7,7 +7,7 @@ export class CommandRepository {
         const [rows] = await this.pool.execute(
             `SELECT command_key, command_message, is_enabled
             FROM commands`
-        )
+        );
 
         return rows;
     }

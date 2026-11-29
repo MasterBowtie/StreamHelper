@@ -1,3 +1,4 @@
+// MySQL
 import { buildDatabase as MySqlBuildDB } from "../database/mysql/connection.js";
 import { TwitchUserRepository as MySqlTwitchUserRepository } from "../database/mysql/twitchUserRepository.js";
 import { StreamRepository as MySqlStreamRepository } from "../database/mysql/streamRepository.js";
@@ -6,6 +7,9 @@ import { FollowerRepository as MySqlFollowerRepository } from "../database/mysql
 import { SubscriptionRepository as MySqlSubscriptionRepository } from "../database/mysql/subscriptionRepository.js"
 import { RaidRepository as MySqlRaidRepository } from "../database/mysql/raidRepository.js"
 import { SettingRepository as MySqlSettingRepository } from "../database/mysql/settingRepository.js";
+import { CommandRepository as MySqlCommandRepository } from "../database/mysql/commandRepository.js";
+
+// SQLite Repos
 import { buildDatabase as SQLiteBuildDB } from "../database/sqlite/connection.js";
 import { SettingRepository as SQLiteSettingRepository } from "../database/sqlite/settingRepository.js";
 import { TwitchUserRepository as SQLiteTwitchUserRepository } from "../database/sqlite/twitchUserRepository.js";
@@ -31,6 +35,7 @@ async function buildMySqlDatabase() {
     const followerRepository = new MySqlFollowerRepository(db.pool);
     const subscriptionRepository = new MySqlSubscriptionRepository(db.pool);
     const raidRepository = new MySqlRaidRepository(db.pool);
+    const commandRepository = new MySqlCommandRepository(db.pool);
 
     async function initialize() {
         await db.initialize();
@@ -46,7 +51,8 @@ async function buildMySqlDatabase() {
         eventRepository,
         followerRepository,
         subscriptionRepository,
-        raidRepository
+        raidRepository,
+        commandRepository,
     }
 }
 
@@ -71,7 +77,8 @@ async function buildSqliteDatabase() {
         eventRepository,
         followerRepository,
         // subscriptionRepository,
-        // raidRepository
+        // raidRepository,
+        // commandRepository,
     }
 }
 

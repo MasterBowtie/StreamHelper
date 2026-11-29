@@ -30,5 +30,7 @@ export function buildSettingsRouter(components) {
         return res.json(data);
     })
 
+    router.use("/command", components.routers.commandsRouter);
+
     return router;
 }

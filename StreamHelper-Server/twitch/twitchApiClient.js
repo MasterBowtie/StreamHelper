@@ -187,10 +187,20 @@ function buildTwitchApiClient({
             body.reply_parent_message_id = replyParentMessageId;
         }
 
-        return await request("/chat/messages", {
+        request("/chat/messages", {
             method: "POST",
             body: JSON.stringify(body)
-        });
+        }).then(result => {
+            if (!result.success) {
+                console.error("SendChatMessage:", result);
+                return;
+            }
+            const sent = result.data?.[0];
+
+            if (!sent?.is_sent) {
+                console.error("Chat message was not sent", sent?.drop_reason);
+            }
+        })
     }
 
     return {
