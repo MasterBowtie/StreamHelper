@@ -162,6 +162,47 @@ function buildTwitchApiClient({
         return [...global.data, ...channel.data];
     }
 
+    async function sendChatMessage(broadcasterId, message, replyParentMessageId = null) {
+        if (!broadcasterId) {
+            console.error(`sendChatMessage: broadcasterId is required`);
+            return;
+        }
+
+        if (!message?.trim()) {
+            console.error(`sendChatMessage: Chat message cannot be empty`);
+            return;
+        }
+
+        if (message.length > 500) {
+            console.error(`sendChatMessage: Chat message cannot exceed 500 characters`);
+        }
+
+        const body = {
+            broadcaster_id: broadcasterId,
+            sender_id: broadcasterId,
+            message
+        };
+
+        if (replyParentMessageId) {
+            body.reply_parent_message_id = replyParentMessageId;
+        }
+
+        request("/chat/messages", {
+            method: "POST",
+            body: JSON.stringify(body)
+        }).then(result => {
+            if (!result.success) {
+                console.error("SendChatMessage:", result);
+                return;
+            }
+            const sent = result.data?.[0];
+
+            if (!sent?.is_sent) {
+                console.error("Chat message was not sent", sent?.drop_reason);
+            }
+        })
+    }
+
     return {
         getCurrentUser,
         createEventSubSubscription,

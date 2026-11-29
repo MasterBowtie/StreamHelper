@@ -1,6 +1,6 @@
 import { Router } from "express";
 
-export function buildEventSubRouter({twitch, events, websocket}) {
+export function buildEventSubRouter({events, websocket}) {
     const router = Router();
 
     router.post("/stop", async (req, res) => {

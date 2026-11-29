@@ -1,6 +1,6 @@
 import { EVENTS } from "../../websocket/events.js";
 
-function buildChatHandler({websocket, twitch}) {
+function buildChatHandler({websocket, twitch, services}) {
     const pendingMessages = new Map();
     const heldMessages = new Map();
     const badgeCache = new Map();
@@ -79,6 +79,8 @@ function buildChatHandler({websocket, twitch}) {
             if (pending.approved !== false) {
 
                 websocket.notifier.notify(EVENTS.TWITCH.ALERTS.CHAT, pending.event);
+                services.chatBotService.handleMessage(event, twitch);
+
             }
         }, 1000);
     }
