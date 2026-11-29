@@ -88,8 +88,9 @@ label {
 }
 
 input:not([type=radio]):not([type=checkbox]) {
-  @apply border-black outline-1 px-2 rounded-sm min-w-[200px] w-full; 
+  @apply border-green-950 border-2 rounded-sm min-w-[200px] w-full; 
 }
+
 
 .dialog-backdrop {
   position: fixed;

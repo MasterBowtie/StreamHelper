@@ -16,6 +16,7 @@ export function buildServices({db}) {
 
     async function initialize() {
         await settingService.initialize();
+        await commandService.initialize();
 
         console.log("Services Initialized...");
     }

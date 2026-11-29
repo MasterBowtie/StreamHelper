@@ -31,6 +31,7 @@ export function buildCommandsService({db}) {
     }
 
     function get(key) {
+        console.log("CommandService:", key);
         const command = cache.get(key);
 
         if (!command || !command.enabled) {
@@ -72,5 +73,6 @@ export function buildCommandsService({db}) {
         getAll,
         get,
         update,
+        create,
     }
 }

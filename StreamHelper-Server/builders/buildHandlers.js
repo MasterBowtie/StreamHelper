@@ -19,7 +19,7 @@ export function buildHandlers({eventDispatcher, services, db, twitch, websocket}
     eventDispatcher.registerHandler("channel.ad_break.begin", buildAdHandler({websocket}), false);
     
     // Chat Handlers
-    const chatHandler = buildChatHandler({websocket, twitch});
+    const chatHandler = buildChatHandler({websocket, twitch, services});
     chatHandler.initialize();
     eventDispatcher.registerHandler("channel.chat.message", chatHandler.messageHandler, false);
     eventDispatcher.registerHandler("channel.chat.message_delete", chatHandler.deleteHandler, false);

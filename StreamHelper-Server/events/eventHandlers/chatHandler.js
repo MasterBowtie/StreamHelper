@@ -69,7 +69,7 @@ function buildChatHandler({websocket, twitch, services}) {
 
         pendingMessages.set(messageId, message);
 
-        setTimeout(()=> {
+        setTimeout(async ()=> {
             const pending = pendingMessages.get(messageId);
 
             if (!pending) return;
@@ -79,7 +79,7 @@ function buildChatHandler({websocket, twitch, services}) {
             if (pending.approved !== false) {
 
                 websocket.notifier.notify(EVENTS.TWITCH.ALERTS.CHAT, pending.event);
-                services.chatBotService.handleMessage(event, twitch);
+                await services.chatBotService.handleMessage(event, twitch);
 
             }
         }, 1000);

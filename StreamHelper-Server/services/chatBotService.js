@@ -3,16 +3,25 @@ export function buildChatBotService({commandService}) {
         const text = event.message.text;
 
         if (!text?.startsWith("!")) return;
-
-        const [key] = text.slice(1).trim().split(/\s+/);
-
-        if (!key) return;
-
+        
+        const [key] = text.trim().split(/\s+/);
+        
+        if (!key) {
+            console.error("ChatBot Key:", key);
+            return;
+        }
         const message = await commandService.get(key.toLowerCase());
         
-        if (!message) return;
-
-        twitch.twitchApiClient.sendChatMessage(event.broadcaster_user_id, message)
+        if (message === null) {
+            console.error("ChatBot message:", message.length)
+            return;
+        }
+        
+        await twitch.twitchApiClient.sendChatMessage(event.broadcaster_user_id, `${message}`)
+        
+        // const messages = message.split("\n").filter(message => message.trim().length > 0);
+        // for (const m of messages) {
+        // }
     }
 
     return {
