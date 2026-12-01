@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Accordion from "./Accordion";
 
 export function AddCommand({onSave, disabled = false}) {
     const [expanded, setExpanded] = useState(false);
@@ -43,21 +44,20 @@ export function AddCommand({onSave, disabled = false}) {
 
 
     return (
-        <div className="border-2 border-green-950 rounded-lg overflow-hidden">
+        <div className="container">
             <button
                 type="button"
                 disabled={disabled || saving}
                 onClick={() => setExpanded(!expanded)}
-                className="flex items-center gap-2 text-left hover:bg-grey-100 dark:hover:bg-grey-800"
             >
-                <span>{expanded? "-":"+"}</span>
+                <span>{expanded? "-":"+"} </span>
                 <span>Add Command</span>
             </button>
 
-            {expanded && (
-                <div className="block text-sm font-medium mb-1">
+            
+            <Accordion className={`text-sm font-medium m-1`} expanded={expanded}>
                     <div>
-                        <label>
+                        <label className="pl-3">
                             Command
                         </label>
 
@@ -69,12 +69,12 @@ export function AddCommand({onSave, disabled = false}) {
                                 placeholder="command"
                                 maxLength={100}
                                 className="w-full rounded border-2 border-green-950 p-2 bg-transparent"
-                            />
+                                />
                         </div>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium mb-1">
+                        <label className="pl-3">
                             Message
                         </label>
                         <textarea 
@@ -83,15 +83,14 @@ export function AddCommand({onSave, disabled = false}) {
                             placeholder="Enter the bot's response..."
                             rows={3}
                             className="w-full border-2 rounded border-green-950"
-                        />
+                            />
                     </div>
                     <div className="flex justify-end gap-2">
                         <button
                             type="button"
                             onClick={handleCancel}
                             disabled={saving}
-                            className="px-3 py-2 rounded border-2 border-green-950"
-                        >
+                            >
                             Cancel
                         </button>
 
@@ -101,12 +100,12 @@ export function AddCommand({onSave, disabled = false}) {
                             disabled={
                                 saving || !key.trim() || !key.startsWith("!") || !message.trim()
                             }
-                        >
+                            >
                             {saving ? "Saving": "Save Command"}
                         </button>
                     </div>
-                </div>
-            )}
+            </Accordion>
+        
         </div>
     )
 }

@@ -10,11 +10,25 @@ export function buildChatBotService({commandService}) {
             console.error("ChatBot Key:", key);
             return;
         }
-        const message = await commandService.get(key.toLowerCase());
+        var message = await commandService.get(key.toLowerCase());
         
         if (message === null) {
-            console.error("ChatBot message:", message.length)
+            console.error("ChatBot message:", message?.length)
             return;
+        }
+
+        switch (key) {
+            case "!help":
+                const list = [];
+                const commands = commandService.getAll();
+                for (const c of commands) {
+                    c.enabled && list.push(c.key);
+                }
+                message = message.replace(`{{command_keys}}`, list.join(", "))
+                break;
+            case "!scripture":
+                // Stuff goes here
+                break;     
         }
         
         await twitch.twitchApiClient.sendChatMessage(event.broadcaster_user_id, `${message}`)

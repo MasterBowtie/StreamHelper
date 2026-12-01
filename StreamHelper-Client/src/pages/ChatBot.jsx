@@ -17,18 +17,24 @@ export function ChatBot() {
         })
     }
 
+    async function saveCommand({key, message, isEnabled}) {
+        api.post("/api/settings/commands/update", {key, message, isEnabled}).then(res =>{
+            console.log(res);
+            return res?.success || false;
+        })
+    }
+
     return (
         <div>
-            ChatBot page
             <AddCommand
                 onSave={async (command) => {
                     await api.post("/api/settings/commands/create", command);
                     await loadCommands()
                 }}
             />
-            <div className="border-2 border-green-950 rounded-lg my-5">
-
-            {commands.map(command => (<CommandItem command={command}/>))}
+            <h2>Commands:</h2>
+            <div className="container list">
+                {commands.map(command => (<CommandItem key={command.key} command={command} onSave={saveCommand}/>))}
             </div>
         </div>
     )

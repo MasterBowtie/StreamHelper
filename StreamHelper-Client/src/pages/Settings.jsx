@@ -40,7 +40,7 @@ export function Settings() {
             <h1 className="pt-4">Settings</h1>
 
             <h2>Twitch</h2>
-            <section className="max-w-[800px] border-black outline-4 rounded-xl p-4">
+            <section className="container">
                 <Input 
                     id={"clientId"} 
                     label={"Client Id:"} 
