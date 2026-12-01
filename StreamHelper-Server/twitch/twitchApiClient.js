@@ -213,6 +213,7 @@ function buildTwitchApiClient({
         getSubscribers,
         getBadges,
         getEmotes,
+        sendChatMessage,
     }
 }
 

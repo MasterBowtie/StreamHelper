@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { EVENTS } from "../websocket/events.js";
 
-export function buildSettingsRouter(components) {
+export function buildSettingsRouter(components, commandRouter) {
     const router = Router();
 
     router.get("/all", async (req, res, next )=> {
@@ -30,7 +30,7 @@ export function buildSettingsRouter(components) {
         return res.json(data);
     })
 
-    router.use("/command", components.routers.commandsRouter);
+    router.use("/commands", commandRouter);
 
     return router;
 }

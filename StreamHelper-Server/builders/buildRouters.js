@@ -13,8 +13,8 @@ export function buildRouters(components) {
     const twitchRouter = buildTwitchRouter(components, authRouter, eventSubRouter);
 
     
-    const commandsRouter = buildCommandsRouter(components)
-    const settingsRouter = buildSettingsRouter(components, commandsRouter);
+    const commandRouter = buildCommandsRouter(components)
+    const settingsRouter = buildSettingsRouter(components, commandRouter);
 
     const mainRouter = buildMainRouter(components);
 
@@ -26,7 +26,7 @@ export function buildRouters(components) {
         eventSubRouter,
         authRouter,
         twitchRouter,
-        commandsRouter,
+        commandRouter,
         settingsRouter,
         mainRouter,
         houseRouter

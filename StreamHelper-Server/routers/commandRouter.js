@@ -46,7 +46,7 @@ export function buildCommandsRouter(components) {
 
             return res.json(result);
         } catch (error) {
-            next(error);
+            res.status(400).json({message: "Unable to save Command"})
         }
 
         // res.json(components.services.commandService.create(req))
