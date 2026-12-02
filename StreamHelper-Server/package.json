@@ -7,8 +7,10 @@
     "node": ">=18"
   },
   "scripts": {
-    "server": "nodemon index.js",
-    "test": "vitest"
+    "dev": "nodemon index.js",
+    "server": "node index.js",
+    "test": "vitest",
+    "migrate": "node migrate.js"
   },
   "author": "MasterBowtie",
   "license": "ISC",

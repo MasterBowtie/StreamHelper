@@ -52,6 +52,7 @@ async function buildMySqlDatabase() {
         followerRepository,
         subscriptionRepository,
         raidRepository,
+        houseRepository,
         commandRepository,
     }
 }
