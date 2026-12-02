@@ -18,7 +18,7 @@ export function ChatBot() {
     }
 
     async function saveCommand({key, message, isEnabled}) {
-        api.post("/api/settings/commands/update", {key, message, isEnabled}).then(res =>{
+        api.put("/api/settings/commands/update", {key, message, isEnabled}).then(res =>{
             console.log(res);
             return res?.success || false;
         })

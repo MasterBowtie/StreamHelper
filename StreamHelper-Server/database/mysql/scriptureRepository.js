@@ -48,15 +48,21 @@ export class ScriptureRepository {
         return rows;
     }
 
-    async getByMonthDay(month_day) {
-        const [rows] = await this.pool.execute(
-            `SELECT s.scripture_id, s.reference, c.name AS collection, s.month_day, s.body
+    async getByMonthDay(month_day, collection_id) {
+
+        let query = `SELECT s.scripture_id, s.reference, c.name AS collection, s.month_day, s.body
             FROM scripture s
             JOIN scripture_collections c on c.collection_id = s.collection_id
-            WHERE s.month_day = ?
-            ORDER BY s.collection_id ASC
-            `, [month_day]
-        )
+            WHERE s.month_day = ?`;
+        const values = [month_day]
+
+        if (collection_id !== undefined) {
+            query += " AND s.collection_id = ?"
+            values.push(collection_id);
+        }
+        query += `ORDER BY s.collection_id ASC`
+        
+        const [rows] = await this.pool.execute(query, values);
 
         return rows;
     }

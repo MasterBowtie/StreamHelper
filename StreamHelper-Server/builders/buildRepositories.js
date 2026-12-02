@@ -8,6 +8,7 @@ import { SubscriptionRepository as MySqlSubscriptionRepository } from "../databa
 import { RaidRepository as MySqlRaidRepository } from "../database/mysql/raidRepository.js"
 import { SettingRepository as MySqlSettingRepository } from "../database/mysql/settingRepository.js";
 import { CommandRepository as MySqlCommandRepository } from "../database/mysql/commandRepository.js";
+import { ScriptureRepository as MySqlScriptureRepository } from "../database/mysql/scriptureRepository.js";
 
 // SQLite Repos
 import { buildDatabase as SQLiteBuildDB } from "../database/sqlite/connection.js";
@@ -36,6 +37,7 @@ async function buildMySqlDatabase() {
     const subscriptionRepository = new MySqlSubscriptionRepository(db.pool);
     const raidRepository = new MySqlRaidRepository(db.pool);
     const commandRepository = new MySqlCommandRepository(db.pool);
+    const scriptureRepository = new MySqlScriptureRepository(db.pool);
 
     async function initialize() {
         await db.initialize();
@@ -52,8 +54,8 @@ async function buildMySqlDatabase() {
         followerRepository,
         subscriptionRepository,
         raidRepository,
-        houseRepository,
         commandRepository,
+        scriptureRepository,
     }
 }
 
@@ -80,6 +82,7 @@ async function buildSqliteDatabase() {
         // subscriptionRepository,
         // raidRepository,
         // commandRepository,
+        // scriptureRepository,
     }
 }
 

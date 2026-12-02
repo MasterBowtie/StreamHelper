@@ -7,9 +7,8 @@ export function buildCommandsRouter(components) {
         return res.json(components.services.commandService.getAll());
     })
 
-    router.post("/update", async (req, res, next) => {
-        console.log("Commands Update:", req.body)
-
+    router.put("/update", async (req, res, next) => {
+        // console.log("Commands Update:", req.body)
         try {
             const {key, message, isEnabled} = req.body;
 
