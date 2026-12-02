@@ -5,7 +5,7 @@ export function buildAdHandler ({websocket}) {
     var adDuration;
 
     async function handler(event) {
-        if (event.started_at == undefined || event.duration == undefined) {
+        if (event.started_at == undefined || event.duration_seconds == undefined) {
             console.error("Ad Handler: There seems to have been a error?", event);
             return;
         }

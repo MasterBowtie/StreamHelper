@@ -94,6 +94,20 @@ export function getSubscriptions(broadcaster) {
             condition: {
                 broadcaster_user_id: broadcaster.twitch_id, 
             }
-        }
+        },
+        {
+            type: "channel.ad_break.begin",
+            version: "1",
+            condition: {
+                broadcaster_user_id: broadcaster.twitch_id, 
+            }
+        },
+        {
+            type: "channel.bits.use",
+            version: "1",
+            condition: {
+                broadcaster_user_id: broadcaster.twitch_id, 
+            }
+        },
     ]
 }

@@ -3,6 +3,7 @@ import { buildMainRouter } from "../routers/mainRouter.js";
 import { buildSettingsRouter } from "../routers/settingsRouter.js";
 import { buildTwitchRouter } from "../routers/twitch/twitchRouter.js";
 import { buildEventSubRouter } from "../routers/twitch/eventSubRouter.js";
+import { buildHouseRouter } from "../routers/houseRouter.js";
 import { buildCommandsRouter } from "../routers/commandRouter.js";
 import { buildScriptureRouter } from "../routers/scriptureRouter.js";
 
@@ -16,6 +17,7 @@ export function buildRouters(components) {
     const commandRouter = buildCommandsRouter(components)
     const settingsRouter = buildSettingsRouter(components, commandRouter);
     const scriptureRouter = buildScriptureRouter(components);
+    const houseRouter = buildHouseRouter(components);
 
     const mainRouter = buildMainRouter(components);
 
@@ -27,5 +29,6 @@ export function buildRouters(components) {
         commandRouter,
         settingsRouter,
         mainRouter,
+        houseRouter
     }
 }

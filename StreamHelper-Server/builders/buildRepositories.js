@@ -17,6 +17,7 @@ import { TwitchUserRepository as SQLiteTwitchUserRepository } from "../database/
 import { StreamRepository as SQLiteStreamRepository } from "../database/sqlite/streamRepository.js";
 import { EventRepository as SQLiteEventRepository } from "../database/sqlite/eventRepository.js";
 import { FollowerRepository as SQLiteFollowerRepository } from "../database/sqlite/followerRepository.js";
+import { HouseRepository } from "../database/houseRepository.js";
 
 
 export async function buildRepositories() {
@@ -36,6 +37,7 @@ async function buildMySqlDatabase() {
     const followerRepository = new MySqlFollowerRepository(db.pool);
     const subscriptionRepository = new MySqlSubscriptionRepository(db.pool);
     const raidRepository = new MySqlRaidRepository(db.pool);
+    const houseRepository = new HouseRepository(db.pool);
     const commandRepository = new MySqlCommandRepository(db.pool);
     const scriptureRepository = new MySqlScriptureRepository(db.pool);
 
@@ -43,7 +45,6 @@ async function buildMySqlDatabase() {
         await db.initialize();
         console.log("Database Initialized...");
     }
-
 
     return {
         initialize,
@@ -54,8 +55,10 @@ async function buildMySqlDatabase() {
         followerRepository,
         subscriptionRepository,
         raidRepository,
+        houseRepository,
         commandRepository,
         scriptureRepository,
+
     }
 }
 

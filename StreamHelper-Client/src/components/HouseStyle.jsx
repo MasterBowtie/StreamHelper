@@ -1,40 +1,39 @@
 import { useState, useEffect } from "react"
 import { useApi } from "../utils/api.js";
 
-
-// FIXME
 export function StyleHouse() {
     const [wall, setWall] = useState("");
     const [roof, setRoof] = useState("");
     const [style, setStyle] = useState("");
-    const [random, setRandom] = useState(false);
+    const [random, setRandom] = useState("");
+    const [successStatus, setSuccess] = useState("");
     
     const [woods, setWoods] = useState([]);
     const [styles, setStyles] = useState([]);
+    const [done, setDone] = useState(0);
+    const [total, setTotal] = useState(0);
     const api = useApi();
 
 
     useEffect(()=> {
-        api.get('/house/styles').then(res => {
+        api.get('/api/house/styles').then(res => {
             setWoods(res.woods);
             setStyles(res.styles);
+        })
+        api.get('/api/house/stats').then(res => {
+            console.log("STATS:", res)
+            setDone(res.done);
+            setTotal(res.total);
         })
     }, [])
 
     useEffect(()=> {
-        let btn = document.getElementById("submit_btn");
-        btn.style.backgroundColor = "";
-        btn.style.color = "";
-        btn.innerText = "Submit";
-
-        btn = document.getElementById("random_btn");
-        btn.style.backgroundColor = "";
-        btn.style.color = "";
-        if (random) {
-            btn.style.backgroundColor = "green";
-            btn.style.color = "white";
+        setSuccess("")
+        if (random === "success") {
+            setRandom("idle")
+        } else if (random === "idle") {
+            setRandom("");
         }
-        setRandom(false);
     }, [wall, roof, style])
 
     function submitRequest(event) {
@@ -50,26 +49,23 @@ export function StyleHouse() {
             }
         })
         if (formData.get("random")) {
-            let btn = document.getElementById("random_btn");
-            api.post("/house/random", data).then(res => {
+            api.post("/api/house/random", data).then(res => {
                 setWall(res.wall? res.wall: "")
                 setRoof(res.roof? res.roof: "")
                 setStyle(res.style? res.style: "")
-                setRandom(true)
+                setRandom("success")
             })
 
         } else if (formData.get("submit")) {
             let btn = document.getElementById("submit_btn");
-            api.post("/house/set", data).then(res => {
-                if (res.status === "ok") {
-                    btn.style.backgroundColor = "green";
-                    btn.style.color = "white";
-                    btn.innerText = "Success!"
+            api.post("/api/house/set", data).then(res => {
+                console.log(res);
+                if (res.done !== undefined && res.total !== undefined) {
+                    setDone(res.done);
+                    setTotal(res.total);
+                    setSuccess("success")
                 } else {
-                    console.log("Error!", res.results)
-                    btn.style.backgroundColor = "red";
-                    btn.style.color = "white";
-                    btn.innerText = "Error!"
+                    setSuccess("error")
                 }
             })
         } else {
@@ -81,48 +77,54 @@ export function StyleHouse() {
         <div className="widget">
             <h1 style={{margin: "0"}}>House Style Tool</h1>
             <form onSubmit={submitRequest}>
-            <br/>
-            <label>Wall: </label>
-            <select name="wall" value={wall} onChange={event => setWall(event.target.value)}>
-                <option key="null" value="">pick one</option>
-                {woods.map((wood) => {
-                    return (
-                        <option key={wood.wall} value={wood.wall}>{wood.wall}</option>
-                    )
-                })}
-            </select>
-            <br/>
-            <br/>
+            <div style={{display: "flex", flexDirection: "column"}}>
+            <label>Wall:</label>
+                <select name="wall" value={wall} onChange={event => setWall(event.target.value)}>
+                    <option key="null" value="">pick one</option>
+                    {woods.map((wood) => {
+                        return (
+                            <option key={wood.wall} value={wood.wall}>{wood.wall}</option>
+                        )
+                    })}
+                </select>
             <label>Roof: </label>
-            <select name="roof" value={roof} onChange={event => setRoof(event.target.value)}>
-                <option key="null" value="">pick one</option>
-                {woods.map((wood) => {
-                    return (
-                        <option key={wood.wall} value={wood.wall}>{wood.wall}</option>
-                    )
-                })}
-            </select>
-            <br/>
-            <br/>
+                <select name="roof" value={roof} onChange={event => setRoof(event.target.value)}>
+                    <option key="null" value="">pick one</option>
+                    {woods.map((wood) => {
+                        return (
+                            <option key={wood.wall} value={wood.wall}>{wood.wall}</option>
+                        )
+                    })}
+                </select>
             <label>Style: </label>
-            <select name="style" value={style} onChange={event => setStyle(event.target.value)}>
-                <option key="null" value="">pick one</option>
-                {styles.map((style) => {
-                    return (
-                        <option key={style.style} value={style.style}>{style.style}</option>
-                    )
-                })}
-            </select>
-            <br/>
-            <br/>
-            <button id="random_btn" name="random" type="submit" value="random">Get Random</button> &nbsp;
-            <button id="submit_btn" name="submit" type="submit" value="submit">Submit</button> &nbsp;
+                <select name="style" value={style} onChange={event => setStyle(event.target.value)}>
+                    <option key="null" value="">pick one</option>
+                    {styles.map((style) => {
+                        return (
+                            <option key={style.style} value={style.style}>{style.style}</option>
+                        )
+                    })}
+                </select>
+            </div>
+            <div>
+                <div className="house-stats">
+                    <p>
+                        {done} Done / {total} Total
+                    </p>
+                </div>
+            <button className={`${random === "success" ? "success" : random === "idle" ? "success" : ""}`} name="random" type="submit" value="random">
+                {random === "success" ? "Random" : random === "idle" ? "Random" : "Get Random"}
+            </button> &nbsp;
+            <button className={`${successStatus}`} name="submit" type="submit" value="submit">
+                    {successStatus === "success" ? "Success!" : successStatus === "error" ? "Error" : "Submit" }
+            </button> &nbsp;
             <button onClick={(event) => {
                 event.preventDefault();
                 setRoof("")
                 setWall("")
                 setStyle("")
             }}>Reset</button>
+            </div>
             </form>
         </div>
     )

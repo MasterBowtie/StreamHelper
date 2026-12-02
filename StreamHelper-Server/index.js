@@ -49,8 +49,9 @@ app.use("/assets", express.static('static'));
 app.use('/', components.routers.mainRouter);
 app.use("/twitch", components.routers.twitchRouter);
 app.use('/settings', components.routers.settingsRouter);
+
 app.use('/scripture', components.routers.scriptureRouter);
-// app.use("/house", buildHouseRouter(house_repository));
+app.use("/house", components.routers.houseRouter);
 
 server.listen(process.env.S_PORT || 3141, '0.0.0.0', () => {
     console.log(`Stream Helper-Server listening on port ${process.env.S_PORT || 3141}...`);

@@ -1,28 +1,36 @@
 import { Router } from "express";
-import { sessionMiddleware } from "../server/middleware.js";
 
-function buildHouseRouter(HouseRepository) {
+function buildHouseRouter(components) {
     const router = Router();
 
-    router.get("/", sessionMiddleware,  (req, res) => {
+    router.get("/",  (req, res) => {
         res.json({results: "Hello World"})
     })
 
-    router.get('/styles', sessionMiddleware, async (req, res) => {
-        let woods = await HouseRepository.getWoods();
-        let styles = await HouseRepository.getStyles();
+    router.get('/styles', async (req, res) => {
+        let woods = await components.db.houseRepository.getWoods();
+        let styles = await components.db.houseRepository.getStyles();
 
         res.json({woods, styles});
     })
 
-    router.post('/random', sessionMiddleware, async (req, res) => {
-        let results = await HouseRepository.getSingle(req.body.wall, req.body.roof, req.body.style);
+    router.post('/random', async (req, res) => {
+        let results = await components.db.houseRepository.getSingle(req.body);
         res.json(results)
     })
 
-    router.post('/set', sessionMiddleware, async (req, res) => {
-        let results = await HouseRepository.setHouse(req.body.wall, req.body.roof, req.body.style);
+    router.post('/set', async (req, res) => {
+        let results = await components.db.houseRepository.setHouse(req.body);
         
+        if (results == true) {
+            results = await components.db.houseRepository.getUsed();
+        }
+        res.json(results);
+    })
+
+    router.get("/stats", async (req, res)=> {
+        let results = await components.db.houseRepository.getUsed();
+
         res.json(results);
     })
 

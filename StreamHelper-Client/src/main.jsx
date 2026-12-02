@@ -36,6 +36,7 @@ const router = createHashRouter([
         {path: "alert", element: <AlertProvider><AlertContainer/></AlertProvider>},
         {path: "follow", element: <BasicAlert/>},
         {path: "chat", element: <Chat/>},
+        {path: "house", element: <StyleHouse/>},
         {path: "ad", element: <AdBreak/>},
         {path: "announce", element: <Announcement/>},
 
@@ -46,7 +47,6 @@ const router = createHashRouter([
     //     {path: "view", element: <ScriptureView/>}
     // ]},
     // {path: "start", element: <Start/>},
-    // {path: "house", element: <StyleHouse/>},
     // {path: "intermission", element: <Intermission/>},
 ]);
 

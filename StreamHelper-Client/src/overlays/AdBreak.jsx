@@ -12,7 +12,7 @@ export default function AdBreak() {
     const timeout = useRef(null);
 
     useEffect(()=> {
-        alert.current = new Audio("No Wait Wait!.mp3");
+        alert.current = new Audio("ad_break.mp3");
         alert.current.preload = "auto";
     }, [])
 
@@ -58,14 +58,14 @@ export default function AdBreak() {
             websocket.off('twitch.ad.start', callback);
             clearTimeout(timeout.current);
         }
-    },[connected, websocket]);
+    }, [connected]);
 
     const remaining = endTime ? Math.max(0, Math.ceil((endTime - currentTime) / 1000)) : 0;
 
     return (
     <div id="adTimer" hidden={!adRunning}>
         <h2 className="adTitle">Ad Break!</h2>
-        <h2  className="adTitle title timer" style={{top: "30%"}} >
+        <h2  className="adTitle timer" style={{top: "25%"}} >
             {Math.floor(remaining/60)}:{String(remaining % 60).padStart(2, "0")}
         </h2>
     </div>
