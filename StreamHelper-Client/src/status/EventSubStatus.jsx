@@ -23,9 +23,9 @@ export default function EventSubStatus({className, style}) {
     }
 
     return (
-        <div className={className}>
+        <div className="grow">
             <h2>Twitch Event Subscriptions</h2>
-            <div className="log">
+            <div className="container log">
                 {subs.map((entry, index)=> (
                     <div key={index} className={"m-1"}>
                         {entry.connected? "Connected:": "    Error:"} {entry.type}

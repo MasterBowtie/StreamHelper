@@ -40,7 +40,7 @@ export default function Draw() {
         }
     }, []);
     return (
-        <div className="page draw">
+        <div className="draw">
             <canvas id="canvas-main"></canvas>
             <button className="sidebar-toggle" onClick={()=> setSideBarOpen(!sidebarOpen)}>Toggle</button>
             <aside className={`sidebar ${sidebarOpen ? "open": ""}`}>

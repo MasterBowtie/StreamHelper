@@ -10,9 +10,9 @@ export default function MainDashboard() {
         <div className="page">
             <h1 className="pt-4">Dashboard</h1>
             <TwitchStatus/>
-            <div className="flex flex-row gap-5">
-                <WebSocketLog className={"grow"}/>
-                <EventSubStatus className={"grow"}/>
+            <div className="dashboard">
+                <WebSocketLog/>
+                <EventSubStatus/>
             </div>
         </div>
     )

@@ -79,44 +79,44 @@ export default function TwitchStatus() {
     }
 
     return (
-        <>
-        <TwitchAuthDialog 
-            open={dialogOpen}
-            code={publicConnect?.userCode}
-            verificationUrl={publicConnect?.url}
-            waiting={true}
-            onCopy={()=>navigator.clipboard.writeText(publicConnect?.userCode)}
-            onCancel={()=> setDialogOpen(false)}
-        />
-        <h2>Twitch Status</h2>
-        <div className="border-black outline-4 rounded-xl flex justify-between">
-            <div className="text-left p-4">
-                <p>Status: {status?.authenticated ? "Connected" : "Not Connected"}</p>
-                <p>Broadcaster: {status?.broadcaster?.displayName}</p>
-                <p>Twitch ID: {status?.broadcaster?.twitchId}</p>
-                <p>Token Expires: {status?.broadcaster?.tokenExpires ? new Date(status.broadcaster.tokenExpires).toLocaleString(): "Unknown"}</p>
-            </div>
-            <div className="flex m-4 flex-col">
-                <Button
-                    disabled={status?.authenticated}
-                    onClick={connect}
-                    className={status?.authenticated ? "twitch-button disabled" : "twitch-button"}
-                    text={status?.authenticated ? "Authenticated" : "Authenticate Twitch"}
+        <div>
+            <TwitchAuthDialog 
+                open={dialogOpen}
+                code={publicConnect?.userCode}
+                verificationUrl={publicConnect?.url}
+                waiting={true}
+                onCopy={()=>navigator.clipboard.writeText(publicConnect?.userCode)}
+                onCancel={()=> setDialogOpen(false)}
+            />
+            <h2>Twitch Status</h2>
+            <div className="container fit flex justify-between">
+                <div className="text-left p-4">
+                    <p>Status: {status?.authenticated ? "Connected" : "Not Connected"}</p>
+                    <p>Broadcaster: {status?.broadcaster?.displayName}</p>
+                    <p>Twitch ID: {status?.broadcaster?.twitchId}</p>
+                    <p>Token Expires: {status?.broadcaster?.tokenExpires ? new Date(status.broadcaster.tokenExpires).toLocaleString(): "Unknown"}</p>
+                </div>
+                <div className="flex m-4 flex-col">
+                    <Button
+                        disabled={status?.authenticated}
+                        onClick={connect}
+                        className={status?.authenticated ? "" : "twitch"}
+                        text={status?.authenticated ? "Authenticated" : "Authenticate Twitch"}
+                        />
+                    <Button
+                        onClick={reset}
+                        className={status?.authenticated ? "twitch": ""}
+                        text={"Reset Connection"}
                     />
-                <Button
-                    onClick={reset}
-                    className={status?.authenticated ? "twitch-button": "twitch-button disabled"}
-                    text={"Reset Connection"}
-                />
-                <Button
-                    disabled={!status?.authenticated}
-                    onClick={disconnect}
-                    className={status?.authenticated ? "warning-button" : "warning-button disabled"}
-                    text={"Disconnect Twitch"}
-                    />
+                    <Button
+                        disabled={!status?.authenticated}
+                        onClick={disconnect}
+                        className={status?.authenticated ? "warning" : "warning disabled"}
+                        text={"Disconnect Twitch"}
+                        />
+                </div>
             </div>
         </div>
-        </>
     )
 }
 
@@ -132,7 +132,7 @@ function TwitchAuthDialog({
 
     return (
         <div className="dialog-backdrop">
-            <div className="dialog text-center w-[420px] max-w-[90vw]">
+            <div className="dialog container text-center w-[420px] max-w-[90vw]">
                 <h2>Connect Twitch Account</h2>
                 <p>Open Twitch and enter the following activation code.</p>
 
@@ -147,7 +147,7 @@ function TwitchAuthDialog({
                         text={"Open Twitch"}
                         />
 
-                    <Button className={"twitch-button"} onClick={onCopy} text={"Copy Code"}/>
+                    <Button className={"twitch"} onClick={onCopy} text={"Copy Code"}/>
                 </div>
 
                 <div className="dialog-status">
