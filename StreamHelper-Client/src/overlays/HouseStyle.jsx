@@ -65,7 +65,7 @@ export function StyleHouse() {
                     setTotal(res.total);
                     setSuccess("success")
                 } else {
-                    setSuccess("error")
+                    setSuccess("warning")
                 }
             })
         } else {
@@ -74,7 +74,7 @@ export function StyleHouse() {
     }
 
     return (
-        <div className="widget">
+        <div className="container widget">
             <h1 style={{margin: "0"}}>House Style Tool</h1>
             <form onSubmit={submitRequest}>
             <div style={{display: "flex", flexDirection: "column"}}>
@@ -106,24 +106,24 @@ export function StyleHouse() {
                     })}
                 </select>
             </div>
-            <div>
-                <div className="house-stats">
-                    <p>
-                        {done} Done / {total} Total
-                    </p>
-                </div>
-            <button className={`${random === "success" ? "success" : random === "idle" ? "success" : ""}`} name="random" type="submit" value="random">
-                {random === "success" ? "Random" : random === "idle" ? "Random" : "Get Random"}
-            </button> &nbsp;
-            <button className={`${successStatus}`} name="submit" type="submit" value="submit">
-                    {successStatus === "success" ? "Success!" : successStatus === "error" ? "Error" : "Submit" }
-            </button> &nbsp;
-            <button onClick={(event) => {
-                event.preventDefault();
-                setRoof("")
-                setWall("")
-                setStyle("")
-            }}>Reset</button>
+            <div className="house-stats">
+                <p>
+                    {done} Done / {total} Total
+                </p>
+            </div>
+            <div className="flex mt-3">
+                <button className={`widget ${random === "success" ? "success" : random === "idle" ? "success" : ""}`} name="random" type="submit" value="random">
+                    {random === "success" ? "Random" : random === "idle" ? "Random" : "Get Random"}
+                </button>
+                <button className={`widget ${successStatus}`} name="submit" type="submit" value="submit" disabled={successStatus === "warning"}>
+                        {successStatus === "success" ? "Success!" : successStatus === "error" ? "Error" : "Submit" }
+                </button>
+                <button className="widget" onClick={(event) => {
+                    event.preventDefault();
+                    setRoof("")
+                    setWall("")
+                    setStyle("")
+                }}>Reset</button>
             </div>
             </form>
         </div>

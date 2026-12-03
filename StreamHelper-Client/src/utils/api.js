@@ -25,7 +25,7 @@ class Api {
         if (!res.ok) {
             console.log(res)
             const errorBody = await res.json();
-            throw new Error(errorBody.message || `HTTP error! status: ${res.status}`);
+            throw new Error(errorBody.error || `HTTP error! status: ${res.status}`);
         }
         const text = await res.text();
         return text ? JSON.parse(text): {};

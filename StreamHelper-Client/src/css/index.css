@@ -104,6 +104,10 @@ button.twitch:active:not(:disabled) {
     color: rgb(0, 0, 0);
 }
 
+button.success {
+  background-color: green;
+}
+
 .log {
     min-height: 0;
     min-width: 0;
@@ -130,6 +134,7 @@ button.twitch:active:not(:disabled) {
 
 h1 {
     @apply text-4xl text-center font-semibold;
+    padding-top: 1rem;
 }
 
 h2 {
@@ -322,4 +327,12 @@ input:not([type=radio]):not([type=checkbox]) {
     width: auto;
     margin: 0;
     margin-left: .5rem;
+}
+
+.scripture.option {
+    cursor: pointer;
+}
+
+textarea.scripture {
+    width: 100%;
 }

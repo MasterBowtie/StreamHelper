@@ -61,6 +61,8 @@ export function buildScriptureRouter(components) {
     })
 
     router.post("/create", async (req, res) => {
+        console.log(req.body);
+
         const dateObject = new Date(req.body?.date);
         const collection_id = Number(req.body?.collection_id);
         const {reference, body} = req.body;
@@ -93,7 +95,7 @@ export function buildScriptureRouter(components) {
         };
 
         if (req.body.reference !== undefined) {
-            if (typeof req.body.reference === "string") {
+            if (typeof req.body.reference !== "string") {
                 return res.status(400).json({error: "Invalid reference"})
             }
                 
@@ -112,7 +114,7 @@ export function buildScriptureRouter(components) {
 
         if (req.body.date !== undefined) {
 
-            const date = new Date(req.body?.date)
+            const date = new Date(req.body.date)
             if (Number.isNaN(date.getTime())) {
                 return res.status(400).json({error: "Invalid date"});
             }

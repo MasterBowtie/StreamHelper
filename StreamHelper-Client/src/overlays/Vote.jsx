@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useWebSocket } from '../contexts/WebSocketContext';
-import "../css/vote.css";
+import "../css/widget.css";
 
+
+// FIXME
 function Vote() {
     const {websocket, connected} = useWebSocket();
     const [votes, setVotes] = useState({});
@@ -161,10 +163,10 @@ function Vote() {
 
     return (
         <div className="widget vote" >
-            <h2 style={{margin: "0"}}>Timer: {
+            <h1 style={{margin: "0"}}>Timer: {
             endTime && endTime > currentTime? Math.floor((endTime - currentTime)/60000): "0"}:
             {endTime && endTime > currentTime? (Math.floor((endTime - currentTime)/1000)%60 < 10? `0${Math.floor((endTime - currentTime)/1000)%60}`: Math.floor((endTime - currentTime)/1000)%60): "00"
-            }</h2>
+            }</h1>
             <h2 id="announce" hidden disabled style={{margin: "0"}}>Getting Results{".".repeat(Math.floor(currentTime / 1000)%4)}</h2>
             <textarea id='vote_title' placeholder='Question Here' onInput={resize} />
             <div className='vote_options_container'>
@@ -172,16 +174,16 @@ function Vote() {
                 return (
                 <div className='vote option' key={`o_${index}`}>
                     <label className='vote'>!{index + 1}: </label><input className='vote_option' value={`${option}`} disabled/>
-                      <button className='del_button' onClick={(event) => {
+                      <button className='del-button' onClick={(event) => {
                           let newOptions = options.slice(0, index).concat(options.slice(index + 1))
                           setOptions(newOptions);
                         }} style={{zIndex: "2"}}>X</button>
                         <div id={`p_${index}`} className='percent_bar'></div>
                 </div>)
               })}
-              <div id='add_div' style={{display: "flex"}}>
+              <div id='add-div'>
                 <input id="add_input" className='vote_option'/>
-                <button onClick={(event)=> {
+                <button className='add-option' onClick={(event)=> {
                   let input = document.getElementById("add_input");
                   let newOptions = [...options, input.value];
                   setOptions(newOptions);
@@ -189,8 +191,10 @@ function Vote() {
                 }}>+</button> 
               </div>
             </div>
-            <button id='start_button' onClick={startPoll}>Start Poll</button>
-            <button id='reset_button' onClick={reset} hidden>Reset</button>
+            <div className='flex'>
+                <button className='widget' id='start_button' onClick={startPoll}>Start Poll</button>
+                <button className='widget' id='reset_button' onClick={reset} hidden>Reset</button>
+            </div>
         </div>
     )
 }

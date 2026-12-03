@@ -5,10 +5,9 @@ export class ScriptureRepository {
 
     async getAllScriptures() {
         const [rows] = await this.pool.execute(
-            `SELECT s.scripture_id, s.date, s.reference, c.name AS collection, s.month_day, s.body
-            FROM scripture s
-            JOIN scripture_collections c on c.collection_id = s.collection_id
-            ORDER BY s.month_day ASC`
+            `SELECT scripture_id, date, reference, collection_id, month_day, body, date
+            FROM scripture
+            ORDER BY month_day ASC`
         );
         
         return rows;
@@ -16,10 +15,9 @@ export class ScriptureRepository {
 
     async getScriptureById(scripture_id) {
         const [rows] = await this.pool.execute(
-            `SELECT s.scripture_id, s.date, s.reference, c.name AS collection, s.month_day, s.body
-            FROM scripture s
-            JOIN scripture_collections c on c.collection_id = s.collection_id
-            WHERE s.scripture_id = ?`, [scripture_id]
+            `SELECT scripture_id, date, reference, collection_id, month_day, body, date
+            FROM scripture
+            WHERE scripture_id = ?`, [scripture_id]
         );
 
         return rows[0] ?? null;
@@ -37,11 +35,10 @@ export class ScriptureRepository {
 
     async getByCollection(collection_id) {
         const [rows] = await this.pool.execute(
-            `SELECT s.scripture_id, s.date, s.reference, c.name AS collection, s.month_day, s.body
-            FROM scripture s
-            JOIN scripture_collections c on c.collection_id = s.collection_id
-            WHERE s.collection_id = ?
-            ORDER BY s.month_day ASC
+            `SELECT scripture_id, date, reference, collection_id, month_day, body, date
+            FROM scripture 
+            WHERE collection_id = ?
+            ORDER BY month_day ASC
             `, [collection_id]
         )
 
@@ -50,17 +47,16 @@ export class ScriptureRepository {
 
     async getByMonthDay(month_day, collection_id) {
 
-        let query = `SELECT s.scripture_id, s.reference, c.name AS collection, s.month_day, s.body
-            FROM scripture s
-            JOIN scripture_collections c on c.collection_id = s.collection_id
-            WHERE s.month_day = ?`;
+        let query = `SELECT scripture_id, reference, collection_id, month_day, body, date
+            FROM scripture
+            WHERE month_day = ?`;
         const values = [month_day]
 
         if (collection_id !== undefined) {
-            query += " AND s.collection_id = ?"
+            query += " AND collection_id = ?"
             values.push(collection_id);
         }
-        query += `ORDER BY s.collection_id ASC`
+        query += ` ORDER BY collection_id ASC`
         
         const [rows] = await this.pool.execute(query, values);
 
@@ -155,5 +151,4 @@ export class ScriptureRepository {
 
         return result.affectedRows === 1;
     }
-
 }

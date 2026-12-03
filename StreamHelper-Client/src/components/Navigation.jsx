@@ -33,8 +33,9 @@ export default function Navigation() {
                         widgetsOpen && (
                         <div className="absolute right-0 mt-2 w-40 bg-green-900 rounded-sm border-2 border-green-950 flex flex-col z-50">
                             <NavLink to={"/widgets/chatbot"} className={({ isActive }) => isActive? "font-bold text-green-500 pointer-events-none": "text-grey-300 hover:font-bold hover:bg-green-800"}>ChatBot</NavLink>
+                            <NavLink to={"/widgets/scripture"} className={({ isActive }) => isActive? "font-bold text-green-500 pointer-events-none": "text-grey-300 hover:font-bold hover:bg-green-800"}>Scriptures</NavLink>
                             <NavLink to={"/widgets/vote"} className={({ isActive }) => isActive? "font-bold text-green-500 pointer-events-none": "text-grey-300 hover:font-bold hover:bg-green-800"}>Vote</NavLink>
-                            <NavLink to={"/widgets/draw"} className={({ isActive }) => isActive? "font-bold text-green-500 pointer-events-none": "text-grey-300 hover:font-bold hover:bg-green-800"}>Draw</NavLink>
+                            <NavLink to={"/widgets/draw"} className={({ isActive }) => isActive? "font-bold text-green-500 pointer-events-none": "text-grey-300 hover:font-bold hover:bg-green-800"}>Draw (Pending)</NavLink>
                         </div>
                     )
                     }

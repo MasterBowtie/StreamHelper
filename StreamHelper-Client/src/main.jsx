@@ -1,12 +1,11 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { Scripture, ScriptureView, ScriptureCrud } from './components/Scripture.jsx'
-import Start from './pages/Start.jsx'
+import { Scripture } from './components/Scripture.jsx'
 import "./css/index.css"
 import { Route, RouterProvider, createHashRouter } from 'react-router-dom'
-import { StyleHouse } from './components/HouseStyle.jsx'
+import { StyleHouse } from './overlays/HouseStyle.jsx'
 
-import Intermission from './pages/Intermission.jsx'
+
 import MainDashboard from './pages/MainDashboard.jsx'
 import { WebSocketProvider } from './contexts/WebSocketContext.jsx'
 import { Settings } from './pages/Settings.jsx'
@@ -28,7 +27,8 @@ const router = createHashRouter([
         {path: "widgets", children: [
             {path: "draw", element: <Draw/>},
             {path: "vote", element: <Vote/>},
-            {path: "chatbot", element: <ChatBot/>}
+            {path: "chatbot", element: <ChatBot/>},
+            {path: "scripture", element: <Scripture/>}
         ]}
     ]},
     {path: "/stream", children: [
